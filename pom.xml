@@ -6,15 +6,25 @@
 	<artifactId>agent-builder4j</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>agent-builder4j</name>
+	<description>Spring library for building AI agents with Spring AI</description>
+	<properties>
+		<maven.compiler.source>21</maven.compiler.source>
+		<maven.compiler.target>21</maven.compiler.target>
+	</properties>
 
 	<dependencies>
-		<!-- Source:
-		https://mvnrepository.com/artifact/org.springframework.ai/spring-ai-client-chat -->
+		<!-- Spring Context for Dependency Injection -->
 		<dependency>
-			<groupId>org.springframework.ai</groupId>
-			<artifactId>spring-ai-client-chat</artifactId>
-			<version>2.0.0-M1</version>
-			<scope>compile</scope>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-context</artifactId>
+			<version>6.2.1</version>
+		</dependency>
+	<!-- Spring AI ChatClient API (provider-agnostic) -->
+	<dependency>
+		<groupId>org.springframework.ai</groupId>
+		<artifactId>spring-ai-client-chat</artifactId>
+		<version>2.0.0-M1</version>
+		<scope>provided</scope>
 		</dependency>
 		<!-- Source: https://mvnrepository.com/artifact/org.projectlombok/lombok -->
 		<dependency>

@@ -1,0 +1,52 @@
+// package com.kssasarma.examples;
+
+// import java.util.List;
+
+// import org.springframework.ai.chat.client.ChatClient;
+// import org.springframework.ai.tool.ToolCallback;
+// import org.springframework.ai.tool.function.FunctionToolCallback;
+// import org.springframework.stereotype.Component;
+
+// import com.kssasarma.models.AbstractAgent;
+// import com.kssasarma.models.AgentMetadata;
+// import com.kssasarma.models.AgentPrompts;
+// import com.kssasarma.models.SqlQueryInput;
+
+// @Component
+// public class SQLAgent extends AbstractAgent {
+
+// 	public SQLAgent(ChatClient chatClient) {
+// 		super(chatClient);
+// 	}
+
+// 	@Override
+// 	public AgentMetadata getMetadata() {
+// 		return new AgentMetadata("SQLAgent", "An agent that can generate and execute SQL queries based on user input.");
+// 	}
+
+// 	@Override
+// 	public AgentPrompts getPrompts() {
+// 		return new AgentPrompts(
+// 				"You are SQLAgent, an AI agent that generates and executes SQL queries based on user input. "
+// 						+ "You have access to a database and can perform read and write operations. "
+// 						+ "Always ensure that your SQL queries are syntactically correct and safe to execute.",
+// 				"Generate and execute SQL queries based on the user's requests. "
+// 						+ "Provide the results of the queries back to the user in a clear format.");
+// 	}
+
+// 	@Override
+// 	public List<ToolCallback> getTools() {
+// 		ToolCallback executeSqlTool = FunctionToolCallback.builder("execute_sql_query", this::executeSql)
+// 				.description("Executes a read-only SQL SELECT query and returns the result")
+// 				.inputType(SqlQueryInput.class).build();
+
+// 		return List.of(executeSqlTool);
+// 	}
+
+// 	public void executeSql(String sqlQuery) {
+// 		// Implementation for executing the SQL query against the database
+// 		// and returning the results would go here.
+// 		System.out.println("Executing SQL Query: " + sqlQuery);
+
+// 	}
+// }
